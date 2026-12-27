@@ -156,6 +156,19 @@ section[id]{scroll-margin-top:84px}
 .edu h3{font-family:"Playfair Display",serif;font-size:20px;margin:12px 0 6px;line-height:1.25;position:relative;z-index:1}
 .edu p{color:var(--muted);font-size:14px;margin:0;line-height:1.65;position:relative;z-index:1}
 .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gold-soft);color:#8A6414;padding:6px 9px;border-radius:999px;display:inline-block}
+.edu{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;cursor:pointer}
+.edu:hover,.edu.active{transform:translateY(-5px);box-shadow:0 18px 38px rgba(14,94,115,.16);border-color:var(--gold)}
+.edu::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s ease;z-index:2}
+.edu:hover::before,.edu.active::before{width:100%}
+.edu-step{position:absolute;right:18px;bottom:12px;font-family:"Playfair Display",serif;font-size:34px;font-weight:800;color:var(--teal-soft);line-height:1;z-index:0}
+.edu-bar{height:6px;border-radius:999px;background:var(--teal-soft);margin-top:16px;overflow:hidden;position:relative;z-index:1}
+.edu-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .8s ease}
+.edu:hover .edu-bar i,.edu.active .edu-bar i{width:var(--w)}
+.edu-journey{display:flex;align-items:center;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.edu-journey button{border:1px solid var(--line);background:var(--surface);color:var(--teal);font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer;transition:all .2s ease}
+.edu-journey button:hover,.edu-journey button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.edu-journey span{color:var(--gold);font-weight:800}
+
 /* PHILOSOPHY */
 .philo{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:820px){.philo{grid-template-columns:1fr}}
@@ -348,12 +361,22 @@ section[id]{scroll-margin-top:84px}
   <!-- EDUCATION -->
   <section id="education" class="wrap reveal">
     <div class="sec-head"><div><div class="kicker">Education</div><h2>Built on literature.<br>Grounded in learning.</h2></div><p>A science background through HSC &amp; SSC, then a deep specialisation in English language and literature.</p></div>
-    <div class="edu-grid">
-      <div class="edu"><span class="badge">Present • Final Semester</span><h3>MA in English Literature &amp; Cultural Studies</h3><p><strong>Jagannath University, Dhaka</strong> • 2026 — Present<br>Grade: Not published yet</p></div>
-      <div class="edu"><span class="badge">2020 — 2025</span><h3>BA in English</h3><p><strong>East West University</strong><br>CGPA: 3.11 / 4.00</p></div>
-      <div class="edu"><span class="badge">2017 — 2019 • Science</span><h3>Higher Secondary Certificate (HSC)</h3><p><strong>Dania University College</strong> • Dhaka Board<br>GPA: 4.42 / 5.00</p></div>
-      <div class="edu"><span class="badge">2015 — 2017 • Science</span><h3>Secondary School Certificate (SSC)</h3><p><strong>Barnamala Ideal School and College</strong> • Dhaka Board<br>GPA: 4.86 / 5.00</p></div>
+    <div class="edu-journey" aria-label="Education journey">
+      <button type="button" data-edu-target="edu-ssc">SSC</button><span>→</span>
+      <button type="button" data-edu-target="edu-hsc">HSC</button><span>→</span>
+      <button type="button" data-edu-target="edu-ba">BA in English</button><span>→</span>
+      <button type="button" class="active" data-edu-target="edu-ma">MA, Final Semester</button>
     </div>
+    <div class="edu-grid">
+      <div class="edu active" id="edu-ma"><span class="badge">Present • Final Semester</span><h3>MA in English Literature &amp; Cultural Studies</h3><p><strong>Jagannath University, Dhaka</strong> • 2026 — Present<br>Grade: Not published yet</p><div class="edu-bar" style="--w:92%"><i></i></div><span class="edu-step">04</span></div>
+      <div class="edu" id="edu-ba"><span class="badge">2020 — 2025</span><h3>BA in English</h3><p><strong>East West University</strong><br>CGPA: 3.11 / 4.00</p><div class="edu-bar" style="--w:78%"><i></i></div><span class="edu-step">03</span></div>
+      <div class="edu" id="edu-hsc"><span class="badge">2017 — 2019 • Science</span><h3>Higher Secondary Certificate (HSC)</h3><p><strong>Dania University College</strong> • Dhaka Board<br>GPA: 4.42 / 5.00</p><div class="edu-bar" style="--w:88%"><i></i></div><span class="edu-step">02</span></div>
+      <div class="edu" id="edu-ssc"><span class="badge">2015 — 2017 • Science</span><h3>Secondary School Certificate (SSC)</h3><p><strong>Barnamala Ideal School and College</strong> • Dhaka Board<br>GPA: 4.86 / 5.00</p><div class="edu-bar" style="--w:97%"><i></i></div><span class="edu-step">01</span></div>
+    </div>
+    <script>
+    document.querySelectorAll('[data-edu-target]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-edu-target]').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');document.querySelectorAll('.edu').forEach(function(c){c.classList.remove('active')});var card=document.getElementById(btn.getAttribute('data-edu-target'));if(card){card.classList.add('active');card.scrollIntoView({behavior:'smooth',block:'center'})}})});
+    document.querySelectorAll('.edu').forEach(function(card){card.addEventListener('click',function(){document.querySelectorAll('.edu').forEach(function(c){c.classList.remove('active')});card.classList.add('active');document.querySelectorAll('[data-edu-target]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-edu-target')===card.id)})})});
+    </script>
   </section>
 
   <!-- CONTACT -->
