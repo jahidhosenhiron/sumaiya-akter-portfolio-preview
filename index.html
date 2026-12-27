@@ -226,7 +226,7 @@ section[id]{scroll-margin-top:84px}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--panel-dark);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){.nav-in{padding-left:18px;padding-right:18px}.logo{gap:10px}div:has(>.pill){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.pill{display:flex;align-items:center;justify-content:center;width:auto;box-sizing:border-box;font-size:11px;padding:8px 6px;margin:0;white-space:nowrap;text-align:center}}
+@media(max-width:640px){.nav-in{padding-left:18px;padding-right:18px}.logo{gap:10px}div:has(>.pill){display:grid !important;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.pill{display:flex;align-items:center;justify-content:center;width:auto;box-sizing:border-box;font-size:11px;padding:8px 6px;margin:0;white-space:nowrap;text-align:center}}
 </style>
 </head>
 <body>
@@ -344,8 +344,9 @@ section[id]{scroll-margin-top:84px}
       <div class="skill" data-cat="leadership"><span class="tag">Leadership</span><h3>Faculty Mentorship</h3><p>Performance evaluations and professional development that lift whole teams.</p></div>
       <div class="skill" data-cat="leadership"><span class="tag">Leadership</span><h3>Operations &amp; Projects</h3><p>Project management and workflow redesign — 50% efficiency improvement delivered.</p></div>
     </div>
-    <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap">
-      <span class="pill">Also: Classroom Management</span><span class="pill">Student Mentorship</span><span class="pill">Team Leadership</span><span class="pill">Critical Thinking</span><span class="pill">MS Word &amp; PowerPoint</span><span class="pill">Internet &amp; Basic Hardware</span>
+    <p style="margin:28px 0 10px;font-weight:800;color:var(--teal)">Also:</p>
+    <div class="also-pills" style="display:flex;gap:10px;flex-wrap:wrap">
+      <span class="pill">Classroom Management</span><span class="pill">Student Mentorship</span><span class="pill">Team Leadership</span><span class="pill">Critical Thinking</span><span class="pill">MS Word &amp; PowerPoint</span><span class="pill">Internet &amp; Basic Hardware</span>
     </div>
   </section>
 
